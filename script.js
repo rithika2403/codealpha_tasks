@@ -1,31 +1,33 @@
-async function translateText() {
+function getAnswer() {
 
-    const input = document.getElementById("inputText").value;
-    const source = document.getElementById("sourceLanguage").value;
-    const target = document.getElementById("targetLanguage").value;
-    const output = document.getElementById("outputText");
+    let question = document.getElementById("question").value.toLowerCase();
+    let answer = document.getElementById("answer");
 
-    if (input.trim() === "") {
-        alert("Please enter text!");
-        return;
+    if (question.includes("hello") || question.includes("hi")) {
+        answer.innerText = "Hello! Welcome to our FAQ Chatbot.";
     }
 
-    output.innerText = "Translating...";
+    else if (question.includes("name")) {
+        answer.innerText = "I am an FAQ Chatbot.";
+    }
 
-    try {
-        const url = "https://api.mymemory.translated.net/get?q="
-            + encodeURIComponent(input)
-            + "&langpair=" + source + "|" + target;
+    else if (question.includes("help")) {
+        answer.innerText = "Sure! I am here to help you.";
+    }
 
-        const response = await fetch(url);
-        const data = await response.json();
+    else if (question.includes("course")) {
+        answer.innerText = "We offer different online courses.";
+    }
 
-        output.innerText = data.responseData.translatedText;
+    else if (question.includes("contact")) {
+        answer.innerText = "You can contact our support team.";
+    }
 
-    } catch (error) {
-        output.innerText = "Translation failed. Check your internet.";
+    else if (question.includes("thank")) {
+        answer.innerText = "You're welcome!";
+    }
+
+    else {
+        answer.innerText = "Sorry, I don't know that answer. Please try another question.";
     }
 }
-
-document.getElementById("translateBtn")
-    .addEventListener("click", translateText);
