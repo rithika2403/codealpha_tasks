@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Translation Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Language Translation Tool</h1>
+        <p>Translate your text into different languages</p>
+
+        <div class="translator">
+
+            <div class="language-select">
+                <select id="sourceLanguage">
+                    <option value="en">English</option>
+                    <option value="ta">Tamil</option>
+                    <option value="hi">Hindi</option>
+                    <option value="fr">French</option>
+                </select>
+
+                <span>To</span>
+
+                <select id="targetLanguage">
+                    <option value="ta">Tamil</option>
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="fr">French</option>
+                </select>
+            </div>
+
+            <textarea id="inputText"
+                placeholder="Enter text to translate..."></textarea>
+
+            <button id="translateBtn">Translate</button>
+
+            <h3>Translated Text</h3>
+
+            <div id="outputText">
+                Your translation will appear here...
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
